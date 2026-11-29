@@ -157,10 +157,6 @@ img {
   cursor: pointer;
 }
 
-.nav-mobile[hidden] {
-  display: none;
-}
-
 .nav-mobile {
   padding: 0.75rem 1rem 1rem;
 
@@ -206,10 +202,6 @@ img {
 .container.narrow {
   margin-left: max(1rem, calc(50% - 560px));
   margin-right: auto;
-}
-
-.section > .container {
-  width: min(1120px, calc(100% - 2rem));
 }
 
 
@@ -537,38 +529,6 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
-
-  transform: translateX(-1rem);
-}
-
-
-/* LUZ ROXA ATRÁS DA FOTO */
-
-.hero-photo-side::before {
-  display: none;
-  content: "";
-
-  position: absolute;
-
-  width: 360px;
-  height: 360px;
-
-  border-radius: 50%;
-
-  background:
-    radial-gradient(
-      circle,
-      rgba(224, 176, 74, 0.34) 0%,
-      rgba(224, 176, 74, 0.18) 35%,
-      rgba(224, 176, 74, 0.10) 58%,
-      rgba(224, 176, 74, 0) 76%
-    );
-
-  filter: blur(18px);
-
-  opacity: 0.9;
-
-  pointer-events: none;
 }
 
 
@@ -996,10 +956,6 @@ img {
     height: 325px;
   }
 
-  .hero-photo-side::before {
-    width: 385px;
-    height: 385px;
-  }
 }
 
 
@@ -1017,8 +973,6 @@ img {
 
   .hero-photo-side {
     grid-row: 1;
-
-    transform: none;
   }
 
   .hero-copy {
@@ -1030,12 +984,6 @@ img {
     height: 235px;
   }
 
-  .hero-photo-side::before {
-    width: 285px;
-    height: 285px;
-
-    filter: blur(14px);
-  }
 
   .hero-name {
     font-size: clamp(4rem, 19vw, 5.7rem);
@@ -1069,18 +1017,9 @@ img {
     height: 245px;
   }
 
-  .hero-photo-side::before {
-    width: 295px;
-    height: 295px;
-  }
 
   .hero-name {
     font-size: clamp(4rem, 7vw, 5.8rem);
-  }
-
-  .section {
-    padding-top: 3rem;
-    padding-bottom: 3rem;
   }
 
   .project-card {
