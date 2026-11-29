@@ -749,11 +749,14 @@ img {
 
 .project-card .tag-row {
   margin-top: auto;
-  padding-top: 1.5rem;
+  padding-top: 1.25rem;
+
+  border-top: 1px solid var(--border);
 }
 
 .project-card p {
   margin-top: 0.7rem;
+  margin-bottom: 1.5rem;
 
   color: var(--text-soft);
 
@@ -781,16 +784,17 @@ img {
 .tag-row span,
 .tech-grid span {
   border: 1px solid var(--border);
+}
 
-  background: rgba(255, 255, 255, 0.04);
-
-  color: var(--text);
-
+/* tags dos projetos: metadado discreto, sem fundo */
+.tag-row span {
   border-radius: 999px;
 
-  padding: 0.45rem 0.8rem;
+  padding: 0.3rem 0.75rem;
 
-  font-size: 0.83rem;
+  color: var(--muted);
+
+  font-size: var(--fs-small);
 }
 
 
@@ -808,9 +812,16 @@ img {
 }
 
 .tech-grid span {
-  font-size: 0.95rem;
+  border-radius: 14px;
 
-  padding: 0.65rem 1rem;
+  background: var(--card);
+
+  color: var(--text);
+
+  font-size: 1.05rem;
+  font-weight: 600;
+
+  padding: 0.75rem 1.2rem;
 
   transition:
     border-color 0.2s ease,
