@@ -4,8 +4,8 @@
 
 :root {
   --bg: #0c1716;
-  --bg-soft: #112321;
-  --card: #162b29;
+  --bg-soft: #132826;
+  --card: #19312e;
 
   /* latão = ação (botões, hover, logo); menta = informação (links, destaques) */
   --accent: #e0b04a;
@@ -196,7 +196,16 @@ img {
 }
 
 .section {
-  padding: 4rem 0;
+  /* altura pelo conteúdo: só o hero ocupa a tela inteira */
+  min-height: 0;
+
+  padding: clamp(4.5rem, 9vw, 7rem) 0;
+}
+
+/* colunas estreitas alinham na borda esquerda do container de 1120px */
+.container.narrow {
+  margin-left: max(1rem, calc(50% - 560px));
+  margin-right: auto;
 }
 
 .section > .container {
