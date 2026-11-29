@@ -212,6 +212,8 @@ img {
 }
 
 .hero-glow {
+  display: none;
+
   position: absolute;
   inset: 0;
 
@@ -260,10 +262,17 @@ img {
 .section-kicker {
   color: var(--accent-2);
 
-  font-size: 0.78rem;
-  font-weight: 700;
+  font-size: 0.95rem;
+  font-weight: 600;
 
-  letter-spacing: 0.18em;
+  letter-spacing: 0.01em;
+
+  /* HTML vem em caixa alta: converte para frase com inicial maiúscula */
+  text-transform: lowercase;
+}
+
+.eyebrow::first-letter,
+.section-kicker::first-letter {
   text-transform: uppercase;
 }
 
@@ -336,19 +345,11 @@ img {
 
   line-height: 1;
 
-  background:
-    radial-gradient(
-      circle,
-      rgba(224, 176, 74, 0.22) 0%,
-      rgba(224, 176, 74, 0.08) 48%,
-      transparent 72%
-    );
-
   border-radius: 50%;
 
   transform-origin: 70% 70%;
 
-  animation: wave-animation 2.3s infinite;
+  animation: wave-animation 2.3s 2;
 }
 
 
@@ -430,7 +431,6 @@ img {
 
 .hero-title span {
   display: block;
-  color: var(--accent-2);
 }
 
 
@@ -498,7 +498,6 @@ img {
 .social-row a:hover {
   color: var(--text);
 
-  transform: translateY(-2px);
 
   border-color: rgba(224, 176, 74, 0.42);
 
@@ -524,6 +523,7 @@ img {
 /* LUZ ROXA ATRÁS DA FOTO */
 
 .hero-photo-side::before {
+  display: none;
   content: "";
 
   position: absolute;
@@ -694,21 +694,17 @@ img {
 }
 
 .project-card:hover {
-  transform: translateY(-5px);
 
   border-color: rgba(224, 176, 74, 0.55);
 }
 
+/* Projetos não são uma sequência: numeração escondida */
 .project-number {
-  color: var(--muted);
-
-  font-family: var(--font-display);
-
-  font-size: 0.85rem;
+  display: none;
 }
 
 .project-card h3 {
-  margin-top: 2.5rem;
+  margin-top: 0;
 
   font-family: var(--font-display);
 
@@ -856,7 +852,6 @@ img {
 .btn-primary:hover {
   background: #ecc468;
 
-  transform: translateY(-2px);
 }
 
 .btn-outline {
@@ -868,7 +863,6 @@ img {
 .btn-outline:hover {
   border-color: rgba(224, 176, 74, 0.55);
 
-  transform: translateY(-2px);
 }
 
 
