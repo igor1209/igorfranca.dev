@@ -53,6 +53,25 @@ img {
   max-width: 100%;
 }
 
+:focus-visible {
+  outline: 2px solid var(--primary-2);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 .container {
   width: min(1120px, calc(100% - 2rem));
   margin-inline: auto;
@@ -129,6 +148,10 @@ img {
   background: transparent;
   color: var(--text);
   cursor: pointer;
+}
+
+.nav-mobile[hidden] {
+  display: none;
 }
 
 .nav-mobile {
