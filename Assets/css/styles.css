@@ -4,16 +4,17 @@
 
 :root {
   --bg: #0f0d1d;
-  --bg-soft: #17142b;
-  --card: #1b1732;
+  --bg-soft: #1a1731;
+  --card: #211d3b;
 
   --primary: #7c6cff;
+  --primary-strong: #6556e6;
   --primary-2: #b28cff;
 
   --text: #f6f4ff;
   --muted: #a7a1bd;
 
-  --border: rgba(255, 255, 255, 0.10);
+  --border: rgba(255, 255, 255, 0.14);
 
   --font-body: "Inter", system-ui, sans-serif;
   --font-display: "Space Grotesk", system-ui, sans-serif;
@@ -673,7 +674,7 @@ img {
 }
 
 .project-number {
-  color: rgba(255, 255, 255, 0.28);
+  color: var(--muted);
 
   font-family: var(--font-display);
 
@@ -794,12 +795,12 @@ img {
 }
 
 .btn-primary {
-  background: var(--primary);
+  background: var(--primary-strong);
   color: white;
 }
 
 .btn-primary:hover {
-  background: #8b7dff;
+  background: #7466f0;
 
   transform: translateY(-2px);
 }
