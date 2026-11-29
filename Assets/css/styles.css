@@ -12,6 +12,7 @@
   --accent-2: #6fd0b4;
 
   --text: #eef2ec;
+  --text-soft: #d3ddd8;
   --muted: #9fb2ac;
 
   --border: rgba(255, 255, 255, 0.14);
@@ -443,7 +444,7 @@ img {
 
   max-width: 590px;
 
-  color: var(--muted);
+  color: var(--text-soft);
 
   font-family: var(--font-read);
 
@@ -623,7 +624,7 @@ img {
 
   max-width: 760px;
 
-  color: var(--muted);
+  color: var(--text-soft);
 
   font-family: var(--font-read);
 
@@ -632,6 +633,14 @@ img {
   line-height: 1.7;
 
   text-wrap: pretty;
+}
+
+.section h2 + .lead {
+  color: var(--text);
+
+  font-size: 1.4rem;
+
+  line-height: 1.55;
 }
 
 .lead + .lead {
@@ -725,7 +734,7 @@ img {
 .project-card p {
   margin-top: 0.7rem;
 
-  color: var(--muted);
+  color: var(--text-soft);
 
   font-family: var(--font-read);
 
