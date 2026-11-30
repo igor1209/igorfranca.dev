@@ -43,7 +43,6 @@ igorfranca.dev/
 └── Assets/
     ├── css/
     │   └── styles.css
-    ├── js/
-    │   └── script.js
     └── images/
+        ├── perfil.webp
         └── perfil.jpeg

@@ -35,25 +35,26 @@
   <meta property="og:image" content="https://igor1209.github.io/igorfranca.dev/Assets/images/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <link
-    rel="preconnect"
-    href="https://fonts.googleapis.com"
-  />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Igor França",
+    "jobTitle": "Desenvolvedor de software",
+    "url": "https://igor1209.github.io/igorfranca.dev/",
+    "sameAs": [
+      "https://github.com/igor1209",
+      "https://www.linkedin.com/in/igor-fran%C3%A7a-ab43a1354"
+    ]
+  }
+  </script>
+
+  <link rel="preload" href="Assets/fonts/sofia-sans-extra-condensed-800.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="Assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin />
 
   <link
-    rel="preconnect"
-    href="https://fonts.gstatic.com"
-    crossorigin
-  />
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Schibsted+Grotesk:wght@400;500;700&display=swap"
     rel="stylesheet"
-  />
-
-  <link
-    rel="stylesheet"
-    href="Assets/css/styles.css?v=mobile-menu-20261110-2"
+    href="Assets/css/styles.css?v=marca-20261129"
   />
 
   <style>
@@ -65,6 +66,8 @@
 
 
 <body>
+
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
 
   <!-- ==================================================
@@ -96,6 +99,7 @@
         <a
           href="#inicio"
           class="nav-link active"
+          aria-current="location"
           data-section="inicio"
         >
           Início
@@ -193,6 +197,7 @@
       <a
         href="#inicio"
         class="nav-link active"
+        aria-current="location"
         data-section="inicio"
       >
         Início
@@ -240,7 +245,7 @@
        CONTEÚDO
   ================================================== -->
 
-  <main>
+  <main id="conteudo">
 
 
     <!-- ==================================================
@@ -451,10 +456,10 @@
 
             <img
               class="hero-photo"
-              src="./Assets/images/perfil.jpeg"
+              src="./Assets/images/perfil.webp"
               alt="Foto de Igor França"
-              width="1804"
-              height="3207"
+              width="800"
+              height="1422"
               fetchpriority="high"
             />
 
@@ -717,14 +722,16 @@
 
 
         <div class="tech-grid">
-
-          <span>JavaScript</span>
-          <span>React</span>
-          <span>Node.js</span>
-          <span>MongoDB</span>
-          <span>Python</span>
-          <span>Git</span>
-
+            <span><img src="Assets/icons/javascript.svg" alt="" width="20" height="20" loading="lazy" />JavaScript</span>
+            <span><img src="Assets/icons/react.svg" alt="" width="20" height="20" loading="lazy" />React</span>
+            <span><img src="Assets/icons/nodedotjs.svg" alt="" width="20" height="20" loading="lazy" />Node.js</span>
+            <span><img src="Assets/icons/python.svg" alt="" width="20" height="20" loading="lazy" />Python</span>
+            <span><img src="Assets/icons/fastapi.svg" alt="" width="20" height="20" loading="lazy" />FastAPI</span>
+            <span><img src="Assets/icons/mongodb.svg" alt="" width="20" height="20" loading="lazy" />MongoDB</span>
+            <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>Automação</span>
+            <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.94 14.06 8 20l-1.94-5.94L0.12 12l5.94-1.94L8 4l1.94 6.06L15.88 12z" transform="translate(3 0)"/><path d="M19 3v4M17 5h4"/></svg>Inteligência artificial</span>
+            <span><img src="Assets/icons/git.svg" alt="" width="20" height="20" loading="lazy" />Git</span>
+            <span><img src="Assets/icons/github.svg" alt="" width="20" height="20" loading="lazy" />GitHub</span>
         </div>
 
 
@@ -912,10 +919,15 @@ const observer = new IntersectionObserver(
 
         navLinks.forEach((link) => {
 
-          link.classList.toggle(
-            "active",
-            link.dataset.section === entry.target.id
-          );
+          const ativo = link.dataset.section === entry.target.id;
+
+          link.classList.toggle("active", ativo);
+
+          if (ativo) {
+            link.setAttribute("aria-current", "location");
+          } else {
+            link.removeAttribute("aria-current");
+          }
 
         });
 

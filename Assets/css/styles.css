@@ -1,4 +1,28 @@
 /* =========================================
+   FONTES (locais, licença OFL, subconjunto latino)
+========================================= */
+
+@font-face {
+  font-family: "Sofia Sans Extra Condensed";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../fonts/sofia-sans-extra-condensed-800.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* fonte variável: um arquivo cobre os pesos 400 a 700 */
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/schibsted-grotesk.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+
+/* =========================================
    CONFIGURAÇÕES GERAIS
 ========================================= */
 
@@ -59,6 +83,28 @@ a {
 img {
   display: block;
   max-width: 100%;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+
+  padding: 0.6rem 1rem;
+
+  border-radius: 8px;
+
+  background: var(--accent);
+  color: var(--bg);
+
+  font-weight: 700;
+
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
 }
 
 :focus-visible {
@@ -515,7 +561,7 @@ img {
 }
 
 .social-row a:last-child:hover {
-  background: #fe8e7a;
+  background: var(--accent-2);
 
   border-color: transparent;
 }
@@ -543,8 +589,8 @@ img {
 
   z-index: 2;
 
-  width: 310px;
-  height: 310px;
+  width: 400px;
+  height: 400px;
 
   padding: 4px;
 
@@ -778,6 +824,10 @@ img {
 }
 
 .tech-grid span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+
   border-radius: 14px;
 
   background: var(--card);
@@ -857,7 +907,7 @@ img {
 }
 
 .btn-primary:hover {
-  background: #fe8e7a;
+  background: var(--accent-2);
 
 }
 
@@ -967,8 +1017,8 @@ img {
   }
 
   .hero-photo-wrap {
-    width: 325px;
-    height: 325px;
+    width: 440px;
+    height: 440px;
   }
 
 }
@@ -995,8 +1045,8 @@ img {
   }
 
   .hero-photo-wrap {
-    width: 235px;
-    height: 235px;
+    width: 290px;
+    height: 290px;
   }
 
 
@@ -1028,8 +1078,8 @@ img {
 @media (max-height: 750px) {
 
   .hero-photo-wrap {
-    width: 245px;
-    height: 245px;
+    width: 300px;
+    height: 300px;
   }
 
 
