@@ -3,27 +3,28 @@
 ========================================= */
 
 :root {
-  --bg: #0c1716;
-  --bg-soft: #132826;
-  --card: #19312e;
+  /* marca IGOR.DEV (modo escuro): grafite + vermelho alerta */
+  --bg: #101211;
+  --bg-soft: #171a19;
+  --card: #1e2220;
 
-  /* latão = ação (botões, hover, logo); menta = informação (links, destaques) */
-  --accent: #e0b04a;
-  --accent-2: #6fd0b4;
+  /* coral = ação (botões, hover); coral claro = destaques e rótulos */
+  --accent: #fd6b54;
+  --accent-2: #fe8e7a;
 
-  --text: #eef2ec;
-  --text-soft: #d3ddd8;
-  --muted: #9fb2ac;
+  --text: #f3f4f2;
+  --text-soft: #d4d6d3;
+  --muted: #a1a5a3;
 
   --border: rgba(255, 255, 255, 0.14);
 
-  /* Bricolage = títulos e interface; Newsreader = textos de leitura */
-  --font-body: "Bricolage Grotesque", system-ui, sans-serif;
-  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
-  --font-read: "Newsreader", Georgia, serif;
+  /* Sofia Sans Extra Condensed 800 em caixa alta = títulos; Schibsted Grotesk = texto */
+  --font-body: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-display: "Sofia Sans Extra Condensed", system-ui, sans-serif;
+  --font-read: var(--font-body);
 
   --fs-small: 0.875rem;
-  --fs-read: 1.2rem;
+  --fs-read: 1.125rem;
 
   --header-height: 74px;
 }
@@ -98,7 +99,7 @@ img {
   top: 0;
   z-index: 50;
 
-  background: rgba(12, 23, 22, 0.84);
+  background: rgba(16, 18, 17, 0.84);
   backdrop-filter: blur(16px);
 
   border-bottom: 1px solid var(--border);
@@ -115,14 +116,9 @@ img {
   justify-content: space-between;
 }
 
-.logo {
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
-
-.logo span {
-  color: var(--accent);
+.logo img {
+  height: 40px; /* mínimo da marca: 36px */
+  width: auto;
 }
 
 .nav-desktop {
@@ -147,7 +143,7 @@ img {
 .nav-link:hover,
 .nav-link.active {
   color: var(--text);
-  background: rgba(224, 176, 74, 0.12);
+  background: rgba(253, 107, 84, 0.12);
 }
 
 .menu-btn {
@@ -222,12 +218,12 @@ img {
   background:
     radial-gradient(
       circle at 76% 45%,
-      rgba(224, 176, 74, 0.08),
+      rgba(253, 107, 84, 0.08),
       transparent 25%
     ),
     radial-gradient(
       circle at 30% 60%,
-      rgba(111, 208, 180, 0.05),
+      rgba(254, 142, 122, 0.05),
       transparent 30%
     );
 
@@ -290,13 +286,15 @@ img {
 
   font-family: var(--font-display);
 
-  font-weight: 700;
+  font-weight: 800;
 
-  font-size: clamp(4.4rem, 8vw, 7.3rem);
+  font-size: clamp(5rem, 11vw, 9rem);
 
   line-height: 0.83;
 
-  letter-spacing: -0.05em;
+  letter-spacing: 0;
+
+  text-transform: uppercase;
 }
 
 .first-name {
@@ -422,11 +420,15 @@ img {
 
   font-family: var(--font-display);
 
-  font-size: clamp(2rem, 3.6vw, 3.15rem);
+  font-weight: 800;
+
+  font-size: clamp(2.4rem, 4.4vw, 3.8rem);
 
   line-height: 1.04;
 
-  letter-spacing: -0.04em;
+  letter-spacing: 0;
+
+  text-transform: uppercase;
 
   text-wrap: balance;
 }
@@ -498,9 +500,9 @@ img {
 }
 
 .social-row a:hover {
-  border-color: rgba(224, 176, 74, 0.55);
+  border-color: rgba(253, 107, 84, 0.55);
 
-  background: rgba(224, 176, 74, 0.08);
+  background: rgba(253, 107, 84, 0.08);
 }
 
 /* e-mail é o CTA principal do hero: mesmo estilo de .btn-primary */
@@ -513,7 +515,7 @@ img {
 }
 
 .social-row a:last-child:hover {
-  background: #ecc468;
+  background: #fe8e7a;
 
   border-color: transparent;
 }
@@ -552,7 +554,7 @@ img {
 
   box-shadow:
     0 30px 80px rgba(0, 0, 0, 0.34),
-    0 0 35px rgba(224, 176, 74, 0.10);
+    0 0 35px rgba(253, 107, 84, 0.10);
 }
 
 
@@ -589,13 +591,15 @@ img {
 
   font-family: var(--font-display);
 
-  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-size: clamp(2.8rem, 6vw, 5rem);
 
-  font-weight: 700;
+  font-weight: 800;
 
   line-height: 1.1;
 
-  letter-spacing: -0.035em;
+  letter-spacing: 0;
+
+  text-transform: uppercase;
 
   text-wrap: balance;
 }
@@ -685,7 +689,7 @@ img {
 
 .project-card:hover {
 
-  border-color: rgba(224, 176, 74, 0.55);
+  border-color: rgba(253, 107, 84, 0.55);
 }
 
 /* Projetos não são uma sequência: numeração escondida */
@@ -698,13 +702,15 @@ img {
 
   font-family: var(--font-display);
 
-  font-size: 1.4rem;
+  font-size: 1.75rem;
 
-  font-weight: 600;
+  font-weight: 800;
 
   line-height: 1.2;
 
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
+
+  text-transform: uppercase;
 }
 
 .project-card .tag-row {
@@ -789,8 +795,8 @@ img {
 }
 
 .tech-grid span:hover {
-  border-color: rgba(224, 176, 74, 0.5);
-  background: rgba(224, 176, 74, 0.08);
+  border-color: rgba(253, 107, 84, 0.5);
+  background: rgba(253, 107, 84, 0.08);
 }
 
 
@@ -851,7 +857,7 @@ img {
 }
 
 .btn-primary:hover {
-  background: #ecc468;
+  background: #fe8e7a;
 
 }
 
@@ -862,7 +868,7 @@ img {
 }
 
 .btn-outline:hover {
-  border-color: rgba(224, 176, 74, 0.55);
+  border-color: rgba(253, 107, 84, 0.55);
 
 }
 
@@ -879,6 +885,15 @@ img {
   color: var(--muted);
 
   font-size: 0.85rem;
+}
+
+.footer a:hover {
+  color: var(--text);
+}
+
+.footer-inner p:last-child {
+  display: flex;
+  gap: 1.25rem;
 }
 
 .footer-inner {
