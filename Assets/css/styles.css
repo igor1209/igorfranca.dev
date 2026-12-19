@@ -1203,3 +1203,28 @@ img {
     align-items: center;
   }
 }
+
+/* botões em uma linha só no desktop (no celular continuam quebrando) */
+@media (min-width: 1100px) {
+  .social-row {
+    flex-wrap: nowrap;
+    gap: 0.55rem;
+  }
+
+  .social-row a {
+    padding-inline: 0.95rem;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 768px) {
+  /* contato: texto em cima, botões numa linha embaixo */
+  .contact-simple {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .contact-actions {
+    flex-wrap: nowrap;
+  }
+}
