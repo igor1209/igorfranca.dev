@@ -4,7 +4,7 @@ Portfólio pessoal desenvolvido para apresentar meus projetos, tecnologias, inte
 
 ## 🌐 Acesse o portfólio
 
-🔗 [igor1209.github.io/igorfranca.dev](https://igor1209.github.io/igorfranca.dev/)
+🔗 [igorfranca.dev](https://igorfranca.dev/)
 
 ## Sobre o projeto
 

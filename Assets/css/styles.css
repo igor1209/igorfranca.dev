@@ -349,113 +349,6 @@ img {
 
 
 /* =========================================
-   FRANÇA + MÃO
-========================================= */
-
-.hero-lastname-row {
-  position: relative;
-
-  display: flex;
-  align-items: center;
-
-  width: fit-content;
-
-  margin-top: 0.12em;
-
-  gap: 0.09em;
-}
-
-.last-name {
-  display: block;
-}
-
-
-/* =========================================
-   MÃO
-========================================= */
-
-.wave {
-  position: relative;
-
-  display: inline-flex;
-
-  align-items: center;
-  justify-content: center;
-
-  width: 0.76em;
-  height: 0.76em;
-
-  margin-left: 0.06em;
-
-  font-size: 0.55em;
-
-  line-height: 1;
-
-  border-radius: 50%;
-
-  transform-origin: 70% 70%;
-
-  animation: wave-animation 2.3s 2;
-}
-
-
-/* =========================================
-   ANIMAÇÃO DA MÃO
-========================================= */
-
-@keyframes wave-animation {
-
-  0% {
-    transform:
-      translateY(-0.03em)
-      rotate(0deg);
-  }
-
-  10% {
-    transform:
-      translateY(-0.03em)
-      rotate(13deg);
-  }
-
-  20% {
-    transform:
-      translateY(-0.03em)
-      rotate(-7deg);
-  }
-
-  30% {
-    transform:
-      translateY(-0.03em)
-      rotate(13deg);
-  }
-
-  40% {
-    transform:
-      translateY(-0.03em)
-      rotate(-4deg);
-  }
-
-  50% {
-    transform:
-      translateY(-0.03em)
-      rotate(9deg);
-  }
-
-  60% {
-    transform:
-      translateY(-0.03em)
-      rotate(0deg);
-  }
-
-  100% {
-    transform:
-      translateY(-0.03em)
-      rotate(0deg);
-  }
-}
-
-
-/* =========================================
    FRASE PRINCIPAL
 ========================================= */
 
@@ -941,11 +834,6 @@ img {
   color: var(--text);
 }
 
-.footer-inner p:last-child {
-  display: flex;
-  gap: 1.25rem;
-}
-
 .footer-inner {
   display: flex;
 
@@ -1036,17 +924,9 @@ img {
     gap: 3.2rem;
   }
 
-  .hero-photo-side {
-    grid-row: 1;
-  }
-
-  .hero-copy {
-    grid-row: 2;
-  }
-
   .hero-photo-wrap {
-    width: 290px;
-    height: 290px;
+    width: 220px;
+    height: 220px;
   }
 
 
@@ -1054,16 +934,6 @@ img {
     font-size: clamp(4rem, 19vw, 5.7rem);
   }
 
-  .hero-lastname-row {
-    gap: 0.08em;
-  }
-
-  .wave {
-    width: 0.72em;
-    height: 0.72em;
-
-    font-size: 0.53em;
-  }
 
   .hero-title {
     font-size: 2.1rem;
@@ -1089,5 +959,247 @@ img {
 
   .project-card {
     min-height: 230px;
+  }
+}
+
+/* =========================================
+   LINGUAGEM DOS CARROSSÉIS (dez/2026)
+========================================= */
+
+:root {
+  --red: #e8412a;      /* acento da marca: ponto, detalhes */
+  --red-ui: #c42b16;   /* vermelho para fundos grandes */
+}
+
+/* etiqueta "→ [ 1.1 ] SEÇÃO" */
+.eyebrow,
+.section-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.section-kicker::before {
+  content: "→ ";
+}
+
+.section-kicker span {
+  color: var(--text);
+  margin-right: 0.35rem;
+}
+
+/* ponto vermelho suspenso, como no logo */
+.hero-name .dot {
+  color: var(--red);
+}
+
+/* riscos finos no fundo do hero */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -62deg,
+    transparent 0 46px,
+    rgba(255, 255, 255, 0.035) 46px 47px
+  );
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
+  pointer-events: none;
+}
+
+/* SOBRE: duas colunas, destaque à direita */
+.about-layout {
+  display: grid;
+  gap: 3rem;
+}
+
+.about-quote {
+  align-self: start;
+  padding: 2rem;
+  border-left: 4px solid var(--red);
+  background: var(--card);
+  border-radius: 0 20px 20px 0;
+}
+
+.about-quote p {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, 3.4vw, 2.8rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.about-quote strong {
+  display: block;
+  color: var(--red);
+}
+
+.about-quote ul {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+#sobre .tech-grid {
+  gap: 0.5rem;
+}
+
+#sobre .tech-grid span {
+  font-size: 0.9rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+}
+
+/* SERVIÇOS */
+.services-grid {
+  margin-top: 2.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.service-card {
+  padding: 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--card);
+  transition: border-color 0.2s ease;
+}
+
+.service-card:hover {
+  border-color: rgba(232, 65, 42, 0.6);
+}
+
+.service-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--red);
+}
+
+.service-card h3 {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.service-card p {
+  margin-top: 0.7rem;
+  color: var(--text-soft);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.card-link {
+  margin-top: 1rem;
+  color: var(--accent-2);
+  font-weight: 600;
+}
+
+/* CONTATO: bloco vermelho grande */
+.section-red {
+  background: var(--red-ui);
+  color: #fff;
+}
+
+.section-red .section-kicker,
+.section-red .section-kicker span,
+.section-red .lead {
+  color: #fff;
+}
+
+.section-red h2 {
+  font-size: clamp(3.4rem, 9vw, 7rem);
+  line-height: 0.95;
+}
+
+.section-red .btn-primary {
+  background: #fff;
+  color: var(--bg);
+  font-size: 1.05rem;
+  padding-inline: 1.6rem;
+}
+
+.section-red .btn-primary:hover {
+  background: var(--text-soft);
+}
+
+.section-red .btn-outline {
+  border-color: rgba(255, 255, 255, 0.55);
+  background: transparent;
+  color: #fff;
+}
+
+.section-red .btn-outline:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.section-red :focus-visible {
+  outline-color: #fff;
+}
+
+/* RODAPÉ no padrão dos carrosséis */
+.footer-inner {
+  gap: 1.25rem;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.footer-brand img {
+  height: 36px;
+  width: auto;
+}
+
+.footer-brand p {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.footer-links a:first-child {
+  color: var(--text);
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .footer-inner {
+    align-items: center;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .about-layout {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: center;
   }
 }
