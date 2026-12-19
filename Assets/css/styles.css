@@ -509,7 +509,7 @@ img {
 
   object-fit: cover;
 
-  object-position: 51% 25%;
+  object-position: center;
 
   border: 4px solid var(--bg);
 }
