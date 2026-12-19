@@ -276,6 +276,24 @@ img {
   z-index: 3;
 }
 
+.eyebrow,
+.section-kicker {
+  color: var(--accent-2);
+
+  font-size: 0.95rem;
+  font-weight: 600;
+
+  letter-spacing: 0.01em;
+
+  /* HTML vem em caixa alta: converte para frase com inicial maiúscula */
+  text-transform: lowercase;
+}
+
+.eyebrow::first-letter,
+.section-kicker::first-letter {
+  text-transform: uppercase;
+}
+
 
 /* =========================================
    NOME
@@ -852,6 +870,24 @@ img {
   --red-ui: #c42b16;   /* vermelho para fundos grandes */
 }
 
+/* etiqueta "→ [ 1.1 ] SEÇÃO" */
+.eyebrow,
+.section-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.section-kicker::before {
+  content: "→ ";
+}
+
+.section-kicker span {
+  color: var(--text);
+  margin-right: 0.35rem;
+}
+
 /* ponto vermelho suspenso, como no logo */
 .hero-name .dot {
   color: var(--red);
@@ -1347,180 +1383,4 @@ img {
 .legal a {
   color: var(--accent-2);
   text-decoration: underline;
-}
-
-
-/* =========================================
-   ACABAMENTO TASTESKILL
-   Tira as marcas de "página gerada" sem mudar o layout:
-   cantos retos como nos carrosséis, sem pílulas, sem caixas
-   repetidas, sem etiquetas acima dos títulos.
-========================================= */
-
-/* cantos retos em tudo que não é foto */
-.btn,
-.nav-link,
-.social-icons a,
-.project-card,
-.service-card,
-.cookie-bar,
-.skip-link {
-  border-radius: 0;
-}
-
-/* menu: o item ativo muda de cor e ganha o ponto da marca, sem pílula */
-.nav-link:hover,
-.nav-link.active {
-  background: none;
-  color: var(--text);
-}
-
-.nav-link.active {
-  box-shadow: inset 0 -2px 0 var(--red); /* taste-skill-ignore: marca do item ativo */
-}
-
-.social-icons a:hover {
-  background: none;
-  color: var(--accent-2);
-}
-
-/* stack: lista de texto com o ícone da ferramenta, sem cápsulas */
-#sobre .tech-grid {
-  gap: 0.75rem 1.75rem;
-}
-
-.tech-grid span,
-#sobre .tech-grid span {
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  color: var(--text);
-  font-size: 1rem;
-}
-
-.tech-grid span:hover {
-  border-color: transparent;
-}
-
-/* frase do Sobre: afirmação grande, sem caixa nem borda lateral */
-.about-quote {
-  padding: 0;
-  border-left: 0;
-  border-radius: 0;
-  background: none;
-}
-
-.about-quote blockquote {
-  font-size: clamp(1.75rem, 3vw, 2.25rem);
-  line-height: 1;
-}
-
-/* serviços: linhas de título grande + texto, no lugar de três caixas iguais */
-.services-grid,
-.section .services-grid {
-  gap: 0;
-  margin-top: 3rem;
-}
-
-.service-card {
-  display: grid;
-  gap: 0.75rem;
-  padding: 2rem 0;
-  background: none;
-}
-
-.service-card + .service-card {
-  border-top: 0;
-}
-
-.service-card:hover {
-  background: none;
-}
-
-.service-card h3 {
-  margin-top: 0;
-  font-size: clamp(2rem, 4vw, 3rem);
-  line-height: 0.95;
-  transition: color 0.2s ease;
-}
-
-.service-card:hover h3 {
-  color: var(--accent-2);
-}
-
-.service-card p {
-  margin-top: 0;
-  max-width: 46ch;
-  color: var(--text);
-}
-
-@media (min-width: 768px) {
-  .services-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .service-card {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 3rem;
-    align-items: baseline;
-  }
-}
-
-/* projetos: imagem grande e texto direto, sem caixa em volta */
-.project-card {
-  min-height: 0;
-  padding: 0;
-  background: none;
-}
-
-.project-card:hover {
-  background: none;
-}
-
-.project-card > :not(.project-media) {
-  margin-inline: 0;
-}
-
-.project-media {
-  margin-bottom: 1.25rem;
-}
-
-.project-card p {
-  color: var(--text);
-}
-
-/* etiquetas viram uma linha de texto: Python · HTML/CSS · IA */
-.tag-row {
-  gap: 0;
-}
-
-.tag-row span {
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-
-.tag-row span + span::before {
-  content: "·";
-  padding-inline: 0.5em;
-}
-
-/* rodapé em frase normal, sem caixa alta espaçada */
-.footer,
-.footer-brand p {
-  font-size: 0.875rem;
-}
-
-.footer-brand p {
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-/* aviso de cookies: o botão "Recusar" estava com texto preto no fundo escuro */
-.cookie-bar .btn-outline {
-  color: var(--text);
 }
