@@ -55,7 +55,7 @@
 
   <link
     rel="stylesheet"
-    href="Assets/css/styles.css?v=20261219c"
+    href="Assets/css/styles.css?v=20261219d"
   />
 
   <style>
@@ -338,10 +338,20 @@
         <a href="mailto:igorluizalmeidafranca@gmail.com">E-mail</a>
       </p>
 
-      <p class="footer-copy">© <span id="year"></span> Igor França.</p>
+      <p class="footer-copy">© <span id="year"></span> Igor França. <a href="privacidade.html">Privacidade</a> <button type="button" class="link-btn" id="cookieSettings">Cookies</button></p>
 
     </div>
   </footer>
+
+
+  <!-- AVISO DE COOKIES: o Google Analytics só carrega depois do "Aceitar" -->
+  <div class="cookie-bar" id="cookieBar" role="region" aria-label="Aviso de cookies" hidden>
+    <p>Uso cookies do Google Analytics para entender quantas pessoas visitam o site e de onde vêm. Nada é ativado sem a sua permissão. <a href="privacidade.html">Saiba mais</a></p>
+    <div class="cookie-actions">
+      <button type="button" class="btn btn-outline" data-consent="denied">Recusar</button>
+      <button type="button" class="btn btn-primary" data-consent="granted">Aceitar</button>
+    </div>
+  </div>
 
 
   <script>
@@ -515,6 +525,65 @@ if (year) {
   year.textContent =
     new Date().getFullYear();
 
+}
+
+
+// =============================================
+// GOOGLE ANALYTICS COM CONSENTIMENTO (LGPD)
+// =============================================
+
+// Troque pelo ID de métricas da sua propriedade GA4 (Admin → Fluxos de dados).
+const GA_ID = "G-XXXXXXXXXX";
+const CONSENT_KEY = "consent-analytics";
+
+const cookieBar = document.getElementById("cookieBar");
+
+function loadAnalytics() {
+  // sem ID real, não carrega nada
+  if (!/^G-[A-Z0-9]{6,}$/.test(GA_ID) || GA_ID === "G-XXXXXXXXXX" || window.gtag) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag("js", new Date());
+  gtag("config", GA_ID);
+  const tag = document.createElement("script");
+  tag.async = true;
+  tag.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+  document.head.appendChild(tag);
+}
+
+function readConsent() {
+  try { return localStorage.getItem(CONSENT_KEY); } catch { return null; }
+}
+
+function saveConsent(value) {
+  try { localStorage.setItem(CONSENT_KEY, value); } catch { /* modo privado: vale só nesta visita */ }
+  cookieBar.hidden = true;
+  if (value === "granted") {
+    loadAnalytics();
+  } else {
+    // quem recusa depois de aceitar: apaga os cookies _ga deste domínio
+    document.cookie.split(";").map((c) => c.split("=")[0].trim())
+      .filter((name) => name.startsWith("_ga"))
+      .forEach((name) => {
+        document.cookie = `${name}=; Max-Age=0; path=/`;
+        document.cookie = `${name}=; Max-Age=0; path=/; domain=.${location.hostname}`;
+      });
+  }
+}
+
+if (cookieBar) {
+  const consent = readConsent();
+  if (consent === "granted") loadAnalytics();
+  else if (consent !== "denied") cookieBar.hidden = false;
+
+  cookieBar.querySelectorAll("[data-consent]").forEach((btn) => {
+    btn.addEventListener("click", () => saveConsent(btn.dataset.consent));
+  });
+
+  document.getElementById("cookieSettings")?.addEventListener("click", () => {
+    cookieBar.hidden = false;
+    cookieBar.querySelector("[data-consent]").focus();
+  });
 }
   </script>
 
