@@ -146,9 +146,7 @@ img {
   z-index: 50;
 
   background: rgba(16, 18, 17, 0.84);
-  backdrop-filter: blur(16px);
-
-  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(16px); /* taste-skill-ignore: única barra fixa */
 }
 
 .header-inner {
@@ -202,8 +200,6 @@ img {
 .nav-mobile {
   padding: 0.75rem 1rem 1rem;
 
-  border-top: 1px solid var(--border);
-
   display: flex;
   flex-direction: column;
 
@@ -254,28 +250,6 @@ img {
 .hero {
   overflow: hidden;
 }
-
-.hero-glow {
-  display: none;
-
-  position: absolute;
-  inset: 0;
-
-  background:
-    radial-gradient(
-      circle at 76% 45%,
-      rgba(253, 107, 84, 0.08),
-      transparent 25%
-    ),
-    radial-gradient(
-      circle at 30% 60%,
-      rgba(254, 142, 122, 0.05),
-      transparent 30%
-    );
-
-  pointer-events: none;
-}
-
 
 /* =========================================
    HERO GRID
@@ -397,70 +371,6 @@ img {
 
 
 /* =========================================
-   REDES
-========================================= */
-
-.social-row {
-  display: flex;
-  flex-wrap: wrap;
-
-  gap: 0.7rem;
-
-  margin-top: 2rem;
-}
-
-.social-row a {
-  min-height: 48px;
-
-  padding: 0.75rem 1.2rem;
-
-  display: inline-flex;
-  align-items: center;
-
-  gap: 0.55rem;
-
-  border: 1px solid var(--border);
-
-  border-radius: 14px;
-
-  background: rgba(255, 255, 255, 0.04);
-
-  color: var(--text);
-
-  font-size: 0.95rem;
-
-  font-weight: 600;
-
-  transition:
-    transform 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease,
-    background 0.2s ease;
-}
-
-.social-row a:hover {
-  border-color: rgba(253, 107, 84, 0.55);
-
-  background: rgba(253, 107, 84, 0.08);
-}
-
-/* e-mail é o CTA principal do hero: mesmo estilo de .btn-primary */
-.social-row a:last-child {
-  border-color: transparent;
-
-  background: var(--accent);
-
-  color: var(--bg);
-}
-
-.social-row a:last-child:hover {
-  background: var(--accent-2);
-
-  border-color: transparent;
-}
-
-
-/* =========================================
    FOTO
 ========================================= */
 
@@ -489,11 +399,7 @@ img {
 
   border-radius: 50%;
 
-  background: rgba(255, 255, 255, 0.14);
-
-  box-shadow:
-    0 30px 80px rgba(0, 0, 0, 0.34),
-    0 0 35px rgba(253, 107, 84, 0.10);
+  background: var(--card);
 }
 
 
@@ -521,8 +427,6 @@ img {
 
 .section-alt {
   background: var(--bg-soft);
-
-  border-block: 1px solid var(--border);
 }
 
 .section h2 {
@@ -615,8 +519,6 @@ img {
 
   padding: 1.75rem;
 
-  border: 1px solid var(--border);
-
   border-radius: 20px;
 
   background: var(--card);
@@ -627,8 +529,7 @@ img {
 }
 
 .project-card:hover {
-
-  border-color: rgba(253, 107, 84, 0.55);
+  background: #252a28;
 }
 
 /* Projetos não são uma sequência: numeração escondida */
@@ -655,8 +556,6 @@ img {
 .project-card .tag-row {
   margin-top: auto;
   padding-top: 1.25rem;
-
-  border-top: 1px solid var(--border);
 }
 
 .project-card p {
@@ -688,7 +587,7 @@ img {
 
 .tag-row span,
 .tech-grid span {
-  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.06);
 }
 
 /* tags dos projetos: metadado discreto, sem fundo */
@@ -786,7 +685,7 @@ img {
 
   font-weight: 600;
 
-  border: 1px solid transparent;
+  border: 1px solid transparent; /* taste-skill-ignore: reserva espaço p/ contorno */
 
   transition:
     background 0.2s ease,
@@ -805,7 +704,7 @@ img {
 }
 
 .btn-outline {
-  border-color: var(--border);
+  border-color: var(--border); /* taste-skill-ignore: botão secundário precisa de contorno */
 
   background: rgba(255, 255, 255, 0.04);
 }
@@ -823,7 +722,7 @@ img {
 .footer {
   padding: 2rem 0;
 
-  border-top: 1px solid var(--border);
+  background: var(--bg-soft);
 
   color: var(--muted);
 
@@ -999,13 +898,13 @@ img {
   content: "";
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(
+  background: repeating-linear-gradient( /* taste-skill-ignore: riscos da marca IGOR.DEV */
     -62deg,
     transparent 0 46px,
     rgba(255, 255, 255, 0.035) 46px 47px
   );
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 55%); /* taste-skill-ignore */
+  mask-image: linear-gradient(90deg, transparent 0%, #000 55%); /* taste-skill-ignore */
   pointer-events: none;
 }
 
@@ -1023,10 +922,10 @@ img {
   border-radius: 0 20px 20px 0;
 }
 
-.about-quote p {
+.about-quote blockquote {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(2rem, 3.4vw, 2.8rem);
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
   line-height: 1.05;
   text-transform: uppercase;
 }
@@ -1039,7 +938,6 @@ img {
 .about-quote ul {
   margin-top: 1.75rem;
   padding-top: 1.25rem;
-  border-top: 1px solid var(--border);
   list-style: none;
   display: flex;
   flex-wrap: wrap;
@@ -1070,14 +968,13 @@ img {
 
 .service-card {
   padding: 1.75rem;
-  border: 1px solid var(--border);
   border-radius: 20px;
   background: var(--card);
   transition: border-color 0.2s ease;
 }
 
 .service-card:hover {
-  border-color: rgba(232, 65, 42, 0.6);
+  background: #252a28;
 }
 
 .service-num {
@@ -1139,7 +1036,7 @@ img {
 }
 
 .section-red .btn-outline {
-  border-color: rgba(255, 255, 255, 0.55);
+  border-color: rgba(255, 255, 255, 0.55); /* taste-skill-ignore: botão secundário */
   background: transparent;
   color: #fff;
 }
@@ -1204,19 +1101,6 @@ img {
   }
 }
 
-/* botões em uma linha só no desktop (no celular continuam quebrando) */
-@media (min-width: 1100px) {
-  .social-row {
-    flex-wrap: nowrap;
-    gap: 0.55rem;
-  }
-
-  .social-row a {
-    padding-inline: 0.95rem;
-    white-space: nowrap;
-  }
-}
-
 @media (min-width: 768px) {
   /* contato: texto em cima, botões numa linha embaixo */
   .contact-simple {
@@ -1227,4 +1111,179 @@ img {
   .contact-actions {
     flex-wrap: nowrap;
   }
+}
+
+
+/* =========================================
+   HERO: UMA AÇÃO PRINCIPAL (LEI DE HICK)
+========================================= */
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.hero-actions .btn {
+  min-width: 10rem;
+}
+
+.social-icons {
+  display: flex;
+  gap: 0.25rem;
+  margin-top: 1.25rem;
+  list-style: none;
+}
+
+.social-icons a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  color: var(--muted);
+  transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.social-icons a:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* feedback de toque/clique em todo controle */
+.btn,
+.social-icons a,
+.nav-link {
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.btn:active,
+.social-icons a:active {
+  transform: scale(0.97);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+}
+
+
+/* =========================================
+   PROJETOS COM IMAGEM REAL
+========================================= */
+
+.project-card {
+  padding: 0 0 1.75rem;
+  overflow: hidden;
+}
+
+.project-card > :not(.project-media) {
+  margin-inline: 1.75rem;
+}
+
+.project-media {
+  margin: 0 0 1.5rem;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--bg-soft);
+}
+
+.project-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.project-card:hover .project-media img {
+  transform: scale(1.04);
+}
+
+
+/* =========================================
+   ENTRADA NA ROLAGEM
+========================================= */
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms);
+}
+
+.js .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* foto do hero: leve zoom de entrada */
+.js .hero-photo-wrap.reveal {
+  transform: scale(0.94);
+}
+
+.js .hero-photo-wrap.reveal.in {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+/* =========================================
+   PÁGINA 404
+========================================= */
+
+.nf {
+  min-height: 100svh;
+  width: min(1120px, calc(100% - 2rem));
+  margin-inline: auto;
+  padding-block: 2rem 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.nf-logo {
+  position: absolute;
+  top: 1.25rem;
+}
+
+.nf-code {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(9rem, 32vw, 22rem);
+  line-height: 0.8;
+}
+
+.nf-code .dot {
+  color: var(--red);
+}
+
+.nf h1 {
+  margin-top: 1.5rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.nf-sub {
+  margin-top: 1rem;
+  max-width: 34rem;
+  color: var(--text-soft);
+  font-size: var(--fs-read);
+}
+
+.nf-actions {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
