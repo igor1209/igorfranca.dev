@@ -707,6 +707,7 @@ img {
   border-color: var(--border); /* taste-skill-ignore: botão secundário precisa de contorno */
 
   background: rgba(255, 255, 255, 0.04);
+  color: var(--text); /* <button> não herda a cor do site */
 }
 
 .btn-outline:hover {
@@ -788,7 +789,7 @@ img {
 @media (min-width: 960px) {
 
   .projects-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
