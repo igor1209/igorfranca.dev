@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://igorfranca.dev/sitemap.xml
+Sitemap: https://igor1209.github.io/igorfranca.dev/sitemap.xml
